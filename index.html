@@ -1,0 +1,333 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Find GitHub profiles, explore repositories and discover developer statistics.">
+
+    <title>GitHub Profile Finder</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    >
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="header">
+        <nav class="navbar">
+
+            <a href="#home" class="logo">
+                <i class="fa-brands fa-github"></i>
+                <h2>Git<span>Hub</span></h2>
+            </a>
+
+            <div class="nav-links" id="nav-links">
+                <a href="#home" class="active">Home</a>
+                <a href="#about">About</a>
+                <a href="#features">Features</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <button class="menu-btn" id="menu-btn" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
+        </nav>
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main>
+
+        <section class="hero-section" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-badge">
+                    <i class="fa-solid fa-code"></i>
+                    Developer Search Tool
+                </span>
+
+                <h1>
+                    GitHub
+                    <span>Profile Finder</span>
+                </h1>
+
+                <p>
+                    Search any GitHub username and explore their profile,
+                    repositories, followers and developer statistics.
+                </p>
+
+                <!-- SEARCH FORM -->
+                <form class="search-box" id="search-form">
+
+                    <i class="fa-brands fa-github search-icon"></i>
+
+                    <input
+                        type="text"
+                        id="username-input"
+                        placeholder="Enter GitHub username..."
+                        autocomplete="off"
+                        aria-label="GitHub username"
+                        required
+                    >
+
+                    <button type="submit" id="search-btn">
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                        Search
+                    </button>
+
+                </form>
+
+                <p class="search-hint">
+                    <i class="fa-solid fa-circle-info"></i>
+                    Try searching: naseebcodes
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- LOADING -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Searching GitHub profile...</p>
+        </div>
+
+
+        <!-- ERROR MESSAGE -->
+        <div class="error-message" id="error-message" role="alert"></div>
+
+
+        <!-- PROFILE SECTION -->
+        <section class="profile-section" id="profile-section">
+
+            <div class="profile-card">
+
+                <!-- PROFILE HEADER -->
+                <div class="profile-header">
+
+                    <img
+                        src=""
+                        alt="GitHub profile picture"
+                        id="avatar"
+                        class="avatar"
+                    >
+
+                    <div class="profile-info">
+
+                        <h2 id="name">User Name</h2>
+
+                        <a
+                            href="#"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            id="username"
+                        >
+                            @username
+                        </a>
+
+                        <p id="bio">User bio appears here.</p>
+
+                    </div>
+
+                    <a
+                        href="#"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        id="github-link"
+                        class="github-link"
+                    >
+                        <i class="fa-brands fa-github"></i>
+                        View Profile
+                    </a>
+
+                </div>
+
+
+                <!-- USER DETAILS -->
+                <div class="user-details">
+
+                    <div>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="location">Not available</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-building"></i>
+                        <span id="company">Not available</span>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-link"></i>
+                        <a href="#" id="blog" target="_blank"
+                           rel="noopener noreferrer">Website</a>
+                    </div>
+
+                    <div>
+                        <i class="fa-regular fa-calendar"></i>
+                        <span id="joined">Joined date</span>
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+                <div class="stats">
+
+                    <div class="stat-box">
+                        <i class="fa-solid fa-book"></i>
+                        <h3 id="repos">0</h3>
+                        <p>Repositories</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <i class="fa-solid fa-users"></i>
+                        <h3 id="followers">0</h3>
+                        <p>Followers</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <i class="fa-solid fa-user-plus"></i>
+                        <h3 id="following">0</h3>
+                        <p>Following</p>
+                    </div>
+
+                    <div class="stat-box">
+                        <i class="fa-solid fa-star"></i>
+                        <h3 id="gists">0</h3>
+                        <p>Public Gists</p>
+                    </div>
+
+                </div>
+
+
+                <!-- REPOSITORIES -->
+                <div class="repositories-section">
+
+                    <div class="section-heading">
+                        <h2>
+                            <i class="fa-solid fa-folder-open"></i>
+                            Latest Repositories
+                        </h2>
+                    </div>
+
+                    <div class="repositories" id="repositories">
+
+                        <!-- Repositories will be added using JavaScript -->
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ABOUT SECTION -->
+        <section class="info-section" id="about">
+
+            <div class="info-container">
+
+                <span class="section-tag">ABOUT PROJECT</span>
+
+                <h2>Discover GitHub Developers</h2>
+
+                <p>
+                    GitHub Profile Finder is a developer search application
+                    that uses the GitHub API to retrieve public user
+                    information and display their repositories and statistics.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- FEATURES SECTION -->
+        <section class="info-section features-section" id="features">
+
+            <div class="info-container">
+
+                <span class="section-tag">OUR FEATURES</span>
+
+                <h2>What You Can Explore</h2>
+
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-user"></i>
+                        <h3>User Profiles</h3>
+                        <p>Explore public GitHub developer profiles.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-chart-simple"></i>
+                        <h3>Statistics</h3>
+                        <p>View followers, following and repositories.</p>
+                    </div>
+
+                    <div class="feature-card">
+                        <i class="fa-solid fa-code-branch"></i>
+                        <h3>Repositories</h3>
+                        <p>Discover repositories and programming languages.</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer id="contact">
+
+        <div class="footer-content">
+
+            <h2>Git<span>Hub</span> Profile Finder</h2>
+
+            <p>
+                Built for developers who love exploring GitHub.
+            </p>
+
+            <a
+                href="https://github.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+            >
+                <i class="fa-brands fa-github"></i>
+                Explore GitHub
+            </a>
+
+            <div class="footer-bottom">
+                <p>
+                    &copy; <span id="year"></span>
+                    GitHub Profile Finder. All rights reserved.
+                </p>
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
